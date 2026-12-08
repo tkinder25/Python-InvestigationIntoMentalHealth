@@ -14,7 +14,7 @@ varNames_og = ["Name", "Gender", "Age", "City", "Working Professional or Student
             "Job Satisfaction",	"Sleep Duration", "Dietary Habits",	"Degree", "Have you ever had suicidal thoughts ?",
             "Work/Study Hours",	"Financial Stress",	"Family History of Mental Illness",	"Depression"]
 
-df = pd.read_csv("final_depression_dataset_1.csv", names=varNames_og, header=0) #real dataset to be used for final predictions
+df = pd.read_csv("DATA/final_depression_dataset_1.csv", names=varNames_og, header=0) #real dataset to be used for final predictions
 
 # helper functions 
 
