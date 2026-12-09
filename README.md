@@ -24,7 +24,7 @@ The simulated dataset (237,056, 20) had extreme amounts of entries in the wrong 
 | Sleep Duration | Categorical | Feature |
 | Dietary Habits | Categorical | Feature |
 | Degree | Categorical | Feature |
-| Have you ever had suicidal thoughts ? | Categorical (yes/no) | Feature |
+| Have you ever had suicidal thoughts? | Categorical (yes/no) | Feature |
 | Work/Study Hours | Numeric | Feature |
 | Financial Stress | Ordinal | Feature |
 | Family History of Mental Illness | Categorical (yes/no) | Feature |
@@ -72,14 +72,14 @@ The test split has been used during several model comparisons, so treat these te
 The tuned XGBoost model performed best on the test split, reaching a ROC-AUC of 0.994, accuracy of 0.977, recall of 0.895, and F1 of 0.932. This is a strong result for distinguishing the dataset's depression labels, but the dataset is small and the model has not been externally or clinically validated. Treat it as an exploratory analysis, not a diagnostic tool.
 
 - The same test split was examined during multiple model comparisons, so it is no longer a fully independent final evaluation. The reported test scores may be optimistic; further testing on different splits may be a good idea.
-- `Have you ever had suicidal thoughts ?` may be a proxy for depression or may have been recorded at the same time as, or after, the target. If this feature was not recorded at the same time or is confirmed to be proxy for depression by the dataset provider it would be a good idea to drop it. 
+- `Have you ever had suicidal thoughts ?` may be a proxy for depression or may have been recorded at the same time as, or after, the target. If this feature was not recorded at the same time or is confirmed to be a proxy for depression by the dataset provider, it would be a good idea to drop it. 
 - What I would do next for this project is to figure out a method to clean the original dataset in a manner such that this model can be adapted to the original dataset. 
 
 # Use of this project
 
 To use this project repo there must be a DATA folder inside your cloned repository that contains the original dataset. The initialExploration file contains the code that led to the decision to use the original dataset over the simulated one, so that file requires the [simulated dataset](https://www.kaggle.com/competitions/playground-series-s4e11/data). Simply running the PreProTraining notebook should reproduce my results if the file structure is correct. 
 
-Requirements txt contains all the required libraries for this project. (pip install -r requirements.txt)
+Requirements. txt contains all the required libraries for this project. (pip install -r requirements.txt)
 
 - File Overview
 
@@ -87,7 +87,7 @@ InitialExploration: Initial check of the simulated dataset that led to the concl
 
 Visualization: Visualizations of the dataset that led to decisions on how to preprocess the data.
 
-PreProTraining: Contains the code for preprocessing the data, training, and testing the models. (Note it took about 12 minutes for the file to run on jupyter lab kernel)
+PreProTraining: Contains the code for preprocessing the data, training, and testing the models. (Note: it took about 12 minutes for the file to run on a JupyterLab kernel)
 
 helperFunctions: Contains helper functions used across the notebooks.
 
