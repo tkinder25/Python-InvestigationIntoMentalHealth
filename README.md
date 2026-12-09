@@ -73,6 +73,7 @@ The tuned XGBoost model performed best on the held-out split, reaching a ROC-AUC
 
 - The same test split was examined during multiple model comparisons, so it is no longer a fully independent final evaluation. The reported test scores may be optimistic; further testing on different splits may be a good idea.
 - `Have you ever had suicidal thoughts ?` may be a proxy for depression or may have been recorded at the same time as, or after, the target. If this feature was not recorded at the same time or is confirmed to be proxy for depression by the dataset provider it would be a good idea to drop it. 
+- What I would do next for this project is to figure out a method to clean the original dataset in a manner such that this model can be adapted to the original dataset. 
 
 # Use of this project for yourself
 
