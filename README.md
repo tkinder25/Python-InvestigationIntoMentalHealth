@@ -84,8 +84,12 @@ Requirements txt contains all the required libraries for this project. (pip inst
 - File Overview 
 
 InitialExploration: Initial check of the simulated dataset that led to the conclusion that the original dataset would be used. 
+
 Visualization: Visualizations of the dataset that led to decisions on how to precprocess the data.
+
 PreProTraining: Contains the code for preprocessing the data, training, and testing the models. (Note it took about 12 minutes for the file to run on jupyter lab kernel)
+
 helperFunctions: Contains helper functions used across the notebooks.
+
 Results.csv: The results output by the model.
 
