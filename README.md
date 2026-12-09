@@ -34,7 +34,7 @@ The simulated dataset (237,056, 20) had extreme amounts of data artifacts primar
 
 ## Visualization Findings
 
-The numeric pairplot shows substantial overlap between depression labels for Age and CGPA. Work/Study Hours was flagged for further investigation, but the plot alone does not establish a predictive relationship.
+The numeric pairplot shows substantial overlap between depression labels for Age and CGPA. The plot alone does not establish a predictive relationship.
 
 ![Pairplot of Age, CGPA, and Work/Study Hours, colored by depression label](README_assets/numeric_pairplot.png)
 
@@ -53,7 +53,7 @@ The data was split into a stratified 75/25 train-test split and preprocessed wit
 # Training and performance comparison
 Three models were compared using the same held-out split: a majority-class dummy classifier, a baseline XGBoost model, and an XGBoost model tuned over regularization values, learning rates, tree depths, and number of estimators.
 
-All three models were evaluated on the same held-out test split (639 rows). Recall and F1 refer to the positive class (`Depression = Yes`).
+All three models were evaluated on the same test split (639 rows). Recall and F1 refer to the positive class (`Depression = Yes`).
 
 | Model | Configuration | Test ROC-AUC | Test accuracy | Depression recall | Depression F1 |
 |---|---|---:|---:|---:|---:|
@@ -61,7 +61,18 @@ All three models were evaluated on the same held-out test split (639 rows). Reca
 | Baseline XGBoost | 100 trees, depth 6, learning rate 0.3 | 0.990 | 0.962 | 0.851 | 0.890 |
 | Tuned XGBoost | 200 trees, depth 2, learning rate 0.3, `reg_alpha` 0.0032, `reg_lambda` 1.0 | 0.994 | 0.977 | 0.895 | 0.932 |
 
-The test split has been used during several model comparisons, so treat these test scores as exploratory. A fresh holdout set or nested cross-validation would provide a less biased final estimate.
+### Tuned XGBoost ROC Curve
+
+![ROC curve for the tuned XGBoost model, with test ROC-AUC of 0.994](README_assets/roc_curve.png)
+
+The test split has been used during several model comparisons, so treat these test scores as exploratory.
+
+# Conclusion
+
+The tuned XGBoost model performed best on the held-out split, reaching a ROC-AUC of 0.994, accuracy of 0.977, recall of 0.895, and F1 of 0.932. This is a strong result for distinguishing the dataset's depression labels, but the dataset is small and the model has not been externally or clinically validated. Treat it as an exploratory analysis, not a diagnostic tool.
+
+- The same test split was examined during multiple model comparisons, so it is no longer a fully independent final evaluation. The reported test scores may be optimistic; further testing on different splits may be a good idea.
+- `Have you ever had suicidal thoughts ?` may be a proxy for depression or may have been recorded at the same time as, or after, the target. If this feature was not recorded at the same time or is confirmed to be proxy for depression by the dataset provider it would be a good idea to drop it. 
 
 # Use of this project for yourself
 
