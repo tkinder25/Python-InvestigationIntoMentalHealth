@@ -1,4 +1,4 @@
-Investigation into a Mental Health dataset from Kaggle. The goal of the investigation is to predict the likelihood of depression in subjects.
+Investigation into a [Mental Health dataset from Kaggle](https://www.kaggle.com/datasets/sumansharmadataworld/depression-surveydataset-for-analysis). The goal of the investigation is to predict the likelihood of depression in subjects.
 
-DATASET: https://www.kaggle.com/datasets/sumansharmadataworld/depression-surveydataset-for-analysis
-
+# Overview 
+The challenge on Kaggle was to predict depression in subjects from a simulated dataset. The dataset consists of 20 features with the TARGET variable being "Depression". The simulated dataset was of size (237056, 20). After examining the original dataset I determined that it would be unsuitable for this project due to the extreme artifacting and uncleanliness. However, it would be fantastic to continue this project on the simulated dataset in the future. Luckily the Kaggle challenge contained a link to the original dataset which is what the majority of this project covers. The first step was to visualize the data, before and after manual imputation in order to get a feel for what variables should be removed or focused on. XGboost was then used to predict if the subject had depression or not. 
