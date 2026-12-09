@@ -1,10 +1,10 @@
 Investigation into a [Mental Health dataset from Kaggle](https://www.kaggle.com/datasets/sumansharmadataworld/depression-surveydataset-for-analysis). The goal of the investigation is to predict the likelihood of depression in subjects.
 
 # Overview 
-The challenge on Kaggle was to predict depression in subjects from a simulated dataset. The dataset consists of 20 features with the TARGET variable being "Depression". The simulated dataset was of size (237,056, 20). After examining the original dataset I determined that it would be unsuitable for this project due to the extreme artifacting and uncleanliness. However, it would be fantastic to continue this project on the simulated dataset in the future. Luckily the Kaggle challenge contained a link to the original dataset which is what the majority of this project covers. The first step was to visualize the data, before and after manual imputation in order to get a feel for what variables should be removed or focused on. XGboost was then used to predict if the subject had depression or not. The tuned XGBoost model achieved 97.7% accuracy and 89.5% recall on the held-out test split. Comparing to the leaderboard of the simulated dataset (The original dataset did not offer a leaderboard) the average accuracy of their models was 94.17% with their best XGBoost model having an accuracy of 94.03%.
+The challenge on Kaggle was to predict depression in subjects from a simulated dataset. The dataset consists of 20 features with the TARGET variable being "Depression". The simulated dataset was of size (237,056, 20). After examining the original dataset I determined that it would be unsuitable for this project due to the extreme uncleanliness. However, it would be worthwhile to continue this project on the simulated dataset in the future. Luckily the Kaggle challenge contained a link to the original dataset which is what the majority of this project covers. The first step was to visualize the data, before and after manual imputation in order to get a feel for what variables should be removed or focused on. XGboost was then used to predict if the subject had depression or not. The tuned XGBoost model achieved 97.7% accuracy and 89.5% recall on the held-out test split. Comparing to the leaderboard of the simulated dataset (The original dataset did not offer a leaderboard) the average accuracy of their models was 94.17% with their best XGBoost model having an accuracy of 94.03%.
 
 # Data
-The simulated dataset (237,056, 20) had extreme amounts of data artifacts primarily feature entries in the wrong columns, and tons of missing values. Due to the extremely poor quality of the data I elected to use the [original Dataset](https://www.kaggle.com/datasets/sumansharmadataworld/depression-surveydataset-for-analysis) for this investigation. The original dataset was of size (2,556, 19) and contained all the simulated sets features excluding the ID feature. Depression has 455 "Yes" values and 2,101 "No" values.
+The simulated dataset (237,056, 20) had extreme amounts of entries in the wrong columns, and tons of missing values. Due to the extremely poor quality of the data I elected to use the [original Dataset](https://www.kaggle.com/datasets/sumansharmadataworld/depression-surveydataset-for-analysis) for this investigation. The original dataset was of size (2,556, 19) and contained all the simulated sets features excluding the ID feature. Depression has 455 "Yes" values and 2,101 "No" values.
 
 ### Data dictionary
 
@@ -69,19 +69,19 @@ The test split has been used during several model comparisons, so treat these te
 
 # Conclusion
 
-The tuned XGBoost model performed best on the held-out split, reaching a ROC-AUC of 0.994, accuracy of 0.977, recall of 0.895, and F1 of 0.932. This is a strong result for distinguishing the dataset's depression labels, but the dataset is small and the model has not been externally or clinically validated. Treat it as an exploratory analysis, not a diagnostic tool.
+The tuned XGBoost model performed best on the test split, reaching a ROC-AUC of 0.994, accuracy of 0.977, recall of 0.895, and F1 of 0.932. This is a strong result for distinguishing the dataset's depression labels, but the dataset is small and the model has not been externally or clinically validated. Treat it as an exploratory analysis, not a diagnostic tool.
 
 - The same test split was examined during multiple model comparisons, so it is no longer a fully independent final evaluation. The reported test scores may be optimistic; further testing on different splits may be a good idea.
 - `Have you ever had suicidal thoughts ?` may be a proxy for depression or may have been recorded at the same time as, or after, the target. If this feature was not recorded at the same time or is confirmed to be proxy for depression by the dataset provider it would be a good idea to drop it. 
 - What I would do next for this project is to figure out a method to clean the original dataset in a manner such that this model can be adapted to the original dataset. 
 
-# Use of this project for yourself
+# Use of this project
 
-To use this project repo for yourself you must have a DATA folder inside your cloned repository that contains the original dataset. The initialExploration file contains the code that led to the decision to use the original dataset over the simulated one, so that file requires the [simulated dataset](https://www.kaggle.com/competitions/playground-series-s4e11/data). Simply running the PreProTraining notebook should reproduce my results if the file structure is correct. 
+To use this project repo there must be a DATA folder inside your cloned repository that contains the original dataset. The initialExploration file contains the code that led to the decision to use the original dataset over the simulated one, so that file requires the [simulated dataset](https://www.kaggle.com/competitions/playground-series-s4e11/data). Simply running the PreProTraining notebook should reproduce my results if the file structure is correct. 
 
 Requirements txt contains all the required libraries for this project. (pip install -r requirements.txt)
 
-- File Overview 
+- File Overview
 
 InitialExploration: Initial check of the simulated dataset that led to the conclusion that the original dataset would be used. 
 
