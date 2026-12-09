@@ -1,7 +1,7 @@
 Investigation into a [Mental Health dataset from Kaggle](https://www.kaggle.com/datasets/sumansharmadataworld/depression-surveydataset-for-analysis). The goal of the investigation is to predict the likelihood of depression in subjects.
 
 # Overview 
-The challenge on Kaggle was to predict depression in subjects from a simulated dataset. The dataset consists of 20 features with the TARGET variable being "Depression". The simulated dataset was of size (237,056, 20). After examining the original dataset I determined that it would be unsuitable for this project due to the extreme uncleanliness. However, it would be worthwhile to continue this project on the simulated dataset in the future. Luckily the Kaggle challenge contained a link to the original dataset which is what the majority of this project covers. The first step was to visualize the data, before and after manual imputation in order to get a feel for what variables should be removed or focused on. XGboost was then used to predict if the subject had depression or not. The tuned XGBoost model achieved 97.7% accuracy and 89.5% recall on the held-out test split. Comparing to the leaderboard of the simulated dataset (The original dataset did not offer a leaderboard) the average accuracy of their models was 94.17% with their best XGBoost model having an accuracy of 94.03%.
+The challenge on Kaggle was to predict depression in subjects from a simulated dataset. The dataset consists of 20 features with the TARGET variable being "Depression". The simulated dataset was of size (237,056, 20). After examining the original dataset I determined that it would be unsuitable for this project due to the extreme uncleanliness. However, it would be worthwhile to continue this project on the simulated dataset in the future. Luckily the Kaggle challenge contained a link to the original dataset which is what the majority of this project covers. The first step was to visualize the data, before and after manual imputation in order to get a feel for what variables should be removed or focused on. XGboost was then used to predict if the subject had depression or not. The tuned XGBoost model achieved 97.7% accuracy and 89.5% recall on the test split. Comparing to the leaderboard of the simulated dataset (The original dataset did not offer a leaderboard) the average accuracy of their models was 94.17% with their best XGBoost model having an accuracy of 94.03%.
 
 # Data
 The simulated dataset (237,056, 20) had extreme amounts of entries in the wrong columns, and tons of missing values. Due to the extremely poor quality of the data I elected to use the [original Dataset](https://www.kaggle.com/datasets/sumansharmadataworld/depression-surveydataset-for-analysis) for this investigation. The original dataset was of size (2,556, 19) and contained all the simulated sets features excluding the ID feature. Depression has 455 "Yes" values and 2,101 "No" values.
@@ -51,7 +51,7 @@ The correlation heatmap shows moderate associations between Depression and Acade
 The data was split into a stratified 75/25 train-test split and preprocessed with pipelines. Numeric missing values were imputed with the median, scaled with `StandardScaler`, and accompanied by missing-value indicators. Categorical missing values were imputed with `"Missing"` and one-hot encoded.
 
 # Training and performance comparison
-Three models were compared using the same held-out split: a majority-class dummy classifier, a baseline XGBoost model, and an XGBoost model tuned over regularization values, learning rates, tree depths, and number of estimators.
+Three models were compared using the same split: a majority-class dummy classifier, a baseline XGBoost model, and an XGBoost model tuned over regularization values, learning rates, tree depths, and number of estimators.
 
 All three models were evaluated on the same test split (639 rows). Recall and F1 refer to the positive class (`Depression = Yes`).
 
@@ -81,7 +81,7 @@ To use this project repo there must be a DATA folder inside your cloned reposito
 
 Requirements. txt contains all the required libraries for this project. (pip install -r requirements.txt)
 
-- File Overview
+# File Overview
 
 InitialExploration: Initial check of the simulated dataset that led to the conclusion that the original dataset would be used. 
 
